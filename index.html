@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<title>番茄阅读</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='13' r='8' fill='%23c0392b'/%3E%3Cpath d='M12 5c0-2 1-3 3-3-1 2-2 3-3 3z' fill='%232e7d32'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/beercss/beer.min.css">
+<link rel="stylesheet" href="css/app.css">
+<script>
+  // 首帧前定深浅，避免闪烁；模式存 localStorage，auto 跟随系统
+  (function () {
+    var mode = "auto"; try { mode = localStorage.getItem("fq-theme") || "auto"; } catch (e) {}
+    var dark = mode === "dark" || (mode === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.dataset.themeMode = mode;
+    if (dark) document.documentElement.classList.add("fq-pre-dark");
+  })();
+</script>
+</head>
+<body>
+<a class="fq-skip" href="#/" id="skipLink">跳到主要内容</a>
+
+<!-- 桌面：展开侧栏 -->
+<nav class="left max l fq-nav" aria-label="主导航">
+  <header>
+    <a class="fq-logo" href="#/" aria-label="番茄阅读首页">
+      <span class="fq-logo-mark" aria-hidden="true"></span>
+      <span class="fq-logo-text">番茄阅读</span>
+    </a>
+  </header>
+  <a href="#/" data-nav="home"><i data-icon="home"></i><div>首页</div></a>
+  <a href="#/shelf" data-nav="shelf"><i data-icon="shelf"></i><div>书架</div></a>
+  <a href="#/history" data-nav="history"><i data-icon="history"></i><div>历史</div></a>
+  <a href="#/mine" data-nav="mine"><i data-icon="person"></i><div>我的</div></a>
+  <div class="fq-nav-foot">
+    <button class="border responsive" id="themeBtnL" type="button"><i data-icon="contrast"></i><span>外观</span></button>
+  </div>
+</nav>
+
+<!-- 平板：rail -->
+<nav class="left m fq-nav" aria-label="主导航">
+  <header><span class="fq-logo-mark" aria-hidden="true"></span></header>
+  <a href="#/" data-nav="home"><i data-icon="home"></i><div>首页</div></a>
+  <a href="#/shelf" data-nav="shelf"><i data-icon="shelf"></i><div>书架</div></a>
+  <a href="#/history" data-nav="history"><i data-icon="history"></i><div>历史</div></a>
+  <a href="#/mine" data-nav="mine"><i data-icon="person"></i><div>我的</div></a>
+</nav>
+
+<!-- 手机：底部导航 -->
+<nav class="bottom s fq-nav fq-nav-bottom" aria-label="主导航">
+  <a href="#/" data-nav="home"><i data-icon="home"></i><div>首页</div></a>
+  <a href="#/shelf" data-nav="shelf"><i data-icon="shelf"></i><div>书架</div></a>
+  <a href="#/history" data-nav="history"><i data-icon="history"></i><div>历史</div></a>
+  <a href="#/mine" data-nav="mine"><i data-icon="person"></i><div>我的</div></a>
+</nav>
+
+<header class="fixed responsive fq-topbar" id="topbar"></header>
+<main class="responsive fq-main" id="app" tabindex="-1"></main>
+
+<!-- 段评 / 设置等面板由 JS 按断点切换 bottom/right 形态 -->
+<dialog id="panel" class="bottom large fq-panel" aria-label="面板"></dialog>
+<div class="snackbar fq-snackbar" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="vendor/beercss/beer.min.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
