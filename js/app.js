@@ -897,6 +897,7 @@ function route() {
   const params = new URLSearchParams(qs || "");
   document.body.classList.toggle("fq-reading", parts[0] === "read");
   document.body.dataset.route = parts[0] || "home";
+  app.classList.remove("fq-page-enter"); void app.offsetWidth; app.classList.add("fq-page-enter");
   document.title = { "": "番茄阅读", search: "搜索 · 番茄阅读", book: "书籍详情 · 番茄阅读", read: "阅读 · 番茄阅读", shelf: "书架 · 番茄阅读", history: "阅读历史 · 番茄阅读", mine: "我的 · 番茄阅读" }[parts[0] || ""] || "番茄阅读";
   if (parts.length === 0) pageHome();
   else if (parts[0] === "search") pageSearch(params.get("q") || "");
