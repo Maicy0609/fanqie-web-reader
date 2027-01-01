@@ -37,4 +37,7 @@ class H(http.server.SimpleHTTPRequestHandler):
 
 if __name__ == "__main__":
     print(f"http://127.0.0.1:{PORT}/  (api -> {API})")
-    http.server.ThreadingHTTPServer(("127.0.0.1", PORT), H).serve_forever()
+    try:
+        http.server.ThreadingHTTPServer(("127.0.0.1", PORT), H).serve_forever()
+    except KeyboardInterrupt:
+        print("\n已退出")

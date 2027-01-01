@@ -607,15 +607,14 @@ async function openComments(ctx, paraIdx, total) {
     const img = content.image_data_list?.image_data?.[0]?.expand_web_url || "";
     return `
     <div class="fq-comment">
-      ${avatar
-        ? `<img class="fq-avatar" src="/img?u=${encodeURIComponent(avatar)}" alt="" loading="lazy" referrerpolicy="no-referrer" style="object-fit:cover">`
-        : `<span class="fq-avatar" style="background:hsl(${hues[i % 4]} 45% 42%)" aria-hidden="true">${esc(name[0] || "读")}</span>`}
+      <span class="fq-avatar" style="background:hsl(${hues[i % 4]} 45% 42%)" aria-hidden="true">${esc(name[0] || "读")}${avatar
+        ? `<img src="/img?u=${encodeURIComponent(avatar)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`
+        : ""}</span>
       <div class="fq-comment-main">
-        <div class="fq-comment-name">${esc(name)}</div>
+        <div class="fq-comment-name">${esc(name)}<time>${esc(time)}</time></div>
         <p class="fq-comment-text">${esc(text)}</p>
-        ${img ? `<img class="fq-comment-img" src="/img?u=${encodeURIComponent(img)}" alt="评论配图" loading="lazy" referrerpolicy="no-referrer" style="object-fit:cover">` : ""}
+        ${img ? `<img class="fq-comment-img" src="/img?u=${encodeURIComponent(img)}" alt="评论配图" loading="lazy" referrerpolicy="no-referrer" style="object-fit:cover" onerror="this.remove()">` : ""}
         <div class="fq-comment-foot">
-          <time>${esc(time)}</time>
           ${replies ? `<span>${esc(replies)} 条回复</span>` : ""}
           <span class="fq-like"><i>${icon("heart")}</i>${esc(likes)}</span>
         </div>
