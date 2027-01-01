@@ -164,6 +164,10 @@ const cover = (b, badge = "") => {
     ${badge}${inner}
   </span>`;
 };
+// 封面虚化作氛围底色；无封面时退回生成渐变
+const art = (b) => b.thumb
+  ? `--fq-art:url('/img?u=${encodeURIComponent(b.thumb).replace(/'/g, "%27")}')`
+  : `--fq-art:linear-gradient(135deg,${esc(b.grad[0])},${esc(b.grad[1])})`;
 const bookCard = (b, meta) => `
   <a class="fq-book" href="#/book/${encodeURIComponent(b.id)}">
     ${cover(b)}
@@ -266,7 +270,7 @@ async function pageHome() {
     const pct = b.chapters ? Math.min(100, Math.round(heroCh / b.chapters * 100)) : 0;
     $("#heroSlot").innerHTML = `
     <a class="fq-hero" href="#/read/${encodeURIComponent(b.id)}/${heroCh}"
-       style="background:linear-gradient(120deg,${esc(b.grad[0])},${esc(b.grad[1])})">
+       style="${art(b)}">
       <span class="fq-hero-cover">${cover(b)}</span>
       <span class="fq-hero-main">
         <span class="fq-hero-kicker">${isHist ? "继续阅读" : "今日主推"}</span>
@@ -402,7 +406,7 @@ async function pageDetail(id) {
   const inShelf = shelf().includes(b.id);
   const prog = progress()[b.id];
   app.innerHTML = `<div class="fq-page fq-detail-page">
-    <div class="fq-detail-head" style="background:linear-gradient(160deg,color-mix(in srgb,${esc(b.grad[0])} 22%,transparent),transparent 70%)">
+    <div class="fq-detail-head" style="${art(b)}">
       <div class="fq-detail-cover">${cover(b)}</div>
       <div>
         <h1 class="fq-detail-title">${esc(b.name)}</h1>

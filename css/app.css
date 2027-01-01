@@ -831,3 +831,26 @@ body.fq-hide-seg .fq-seg { display: none; }
 .fq-empty i svg { inline-size: 3rem; block-size: 3rem; }
 .fq-search { background: transparent !important; }
 .fq-empty-icon svg { inline-size: 3rem !important; block-size: 3rem !important; }
+
+/* 视觉打磨（采纳 css-polished 稿，保留封面 4px 圆角与既有修复） */
+@media (max-width: 600px) { :root { --fq-gutter: 1rem; } }
+.fq-page { padding-inline: 0; max-inline-size: 72rem; margin-inline: auto; }
+#topbar > nav { max-inline-size: calc(72rem + 2 * var(--fq-gutter)); margin-inline: auto; }
+.fq-rank-card, body.dark .fq-rank-card { background: none; padding: 0; border-radius: 0; }
+.fq-cover { filter: none; box-shadow: 0 1px 2px rgb(0 0 0 / 0.14), 0 6px 16px rgb(0 0 0 / 0.1); }
+.fq-cover:has(img)::after { background: none; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(127 127 127 / 0.22); }
+.fq-logo-mark { background: linear-gradient(135deg, var(--primary), var(--tertiary)); box-shadow: none; }
+.fq-chapter-title { font-family: var(--fq-font-read); }
+.fq-hero, .fq-detail-head { position: relative; isolation: isolate; overflow: hidden; }
+.fq-hero::before, .fq-detail-head::before {
+  content: ""; position: absolute; inset: -3rem; z-index: -2;
+  background: var(--fq-art) center / cover; filter: blur(32px) saturate(1.3);
+}
+.fq-hero::after, .fq-detail-head::after { content: ""; position: absolute; inset: 0; z-index: -1; }
+.fq-hero::after { background: rgb(0 0 0 / 0.6); }
+.fq-detail-head::after { background: linear-gradient(color-mix(in srgb, var(--surface) 60%, transparent), var(--surface)); }
+.fq-detail-head { margin: -0.5rem calc(-1 * var(--fq-gutter)) 0; padding: 1.25rem var(--fq-gutter); }
+.fq-detail-head .fq-detail-sub, .fq-detail-head .fq-stat span { color: var(--on-surface); }
+.fq-detail-head .fq-tag { background: color-mix(in srgb, var(--surface-container-lowest) 70%, transparent); color: var(--on-surface); }
+@media (min-width: 601px) { .fq-detail-head { margin-inline: 0; border-radius: 1.5rem; padding: 2rem; } }
+.fq-main:focus-visible { outline: none; }
