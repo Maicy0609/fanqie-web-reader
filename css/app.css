@@ -742,3 +742,11 @@ body.fq-hide-seg .fq-seg { display: none; }
   body:has(.fq-detail-page) nav.fq-nav-bottom { display: none; }
   .fq-detail-page { padding-block-end: 5.5rem; }
 }
+@media (max-width: 600px) {
+  nav.fq-nav-bottom { justify-content: center; gap: 1.25rem; }
+  nav.fq-nav-bottom a { flex: 0 0 auto; inline-size: 3.5rem; }
+}
+@media (max-width: 600px) {
+  nav.fq-nav-bottom { gap: 2.5rem; }
+  nav.fq-nav-bottom a { inline-size: 4rem; }
+}
