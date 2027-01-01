@@ -401,7 +401,7 @@ async function pageDetail(id) {
   }
   const inShelf = shelf().includes(b.id);
   const prog = progress()[b.id];
-  app.innerHTML = `<div class="fq-page">
+  app.innerHTML = `<div class="fq-page fq-detail-page">
     <div class="fq-detail-head" style="background:linear-gradient(160deg,color-mix(in srgb,${esc(b.grad[0])} 22%,transparent),transparent 70%)">
       <div class="fq-detail-cover">${cover(b)}</div>
       <div>
@@ -425,7 +425,8 @@ async function pageDetail(id) {
         </div>
     <section class="fq-section" aria-labelledby="introTitle">
       <div class="fq-section-head"><h2 id="introTitle">简介</h2></div>
-      <p class="fq-intro">${esc(b.intro || "暂无简介。")}</p>
+      <div class="fq-intro fq-intro-clamp" id="introBox">${(b.intro || "暂无简介。").split(/\n|\u3000+|\s{2,}/).filter(Boolean).map((t) => `<p>${esc(t.trim())}</p>`).join("")}</div>
+      <button class="transparent fq-intro-toggle" type="button" id="introToggle">展开</button>
     </section>
     <section class="fq-section" aria-labelledby="latestTitle">
       <div class="fq-section-head"><h2 id="latestTitle">最新章节</h2>
@@ -441,6 +442,10 @@ async function pageDetail(id) {
     </section>
   </div>`;
   paintIcons(app);
+  $("#introToggle")?.addEventListener("click", (e) => {
+    const box = $("#introBox"); const open = box.classList.toggle("fq-intro-open");
+    e.target.textContent = open ? "收起" : "展开";
+  });
   $("#shelfBtn").addEventListener("click", () => {
     const sh = shelf();
     const has = sh.includes(b.id);
@@ -606,7 +611,7 @@ function readSettings() {
     size: Math.min(24, Math.max(16, +v.size || d.size)),
     lh: Math.min(2.2, Math.max(1.6, +v.lh || d.lh)),
     bg: READ_BGS[v.bg] ? v.bg : 0,
-    serif: v.serif !== false,
+    serif: v.serif !== false, hideSeg: v.hideSeg === true,
   };
 }
 function applyReadSettings() {
@@ -641,6 +646,10 @@ function openReadSettings() {
     <div class="fq-set-row">
       <div class="fq-set-label">衬线字体<small>宋体更适合长篇阅读</small></div>
       <label class="switch"><input type="checkbox" id="serifToggle" aria-label="衬线字体" ${s.serif ? "checked" : ""}><span></span></label>
+    </div>
+    <div class="fq-set-row">
+      <div class="fq-set-label">隐藏段评<small>正文不显示段评气泡</small></div>
+      <label class="switch"><input type="checkbox" id="segToggle" aria-label="隐藏段评" ${s.hideSeg ? "checked" : ""}><span></span></label>
     </div>`);
   const save = (patch) => { store.set("fq-read-settings", { ...readSettings(), ...patch }); applyReadSettings(); };
   const tip = (input, text) => { const t = input.parentElement.querySelector(".tooltip"); if (t) t.textContent = text; };
@@ -651,6 +660,8 @@ function openReadSettings() {
     save({ bg: +btn.dataset.bg });
   }));
   $("#serifToggle").addEventListener("change", (e) => save({ serif: e.target.checked }));
+  $("#segToggle").addEventListener("change", (e) => { save({ hideSeg: e.target.checked });
+    document.body.classList.toggle("fq-hide-seg", e.target.checked); });
   window.ui?.();
 }
 
@@ -661,6 +672,7 @@ async function pageReader(id, chapter) {
   setNav("home");
   const seq = routeSeq;
   applyReadSettings();
+  document.body.classList.toggle("fq-hide-seg", readSettings().hideSeg);
   topbar("");
   $("#topbar").style.display = "none";
   app.innerHTML = `<article class="fq-reader"><div class="fq-read-col">
