@@ -20,51 +20,74 @@
 }
 
 /* 种子色：番茄红。整套 MD3 角色色，浅色 */
+/* TonalSpot 取色（种子 #40656a 冷静青灰，参考 mochi-compose PaletteStyle.TonalSpot） */
 :root, body.light {
-  --primary: #b3261e; --on-primary: #ffffff;
-  --primary-container: #f9dedc; --on-primary-container: #410e0b;
-  --secondary: #775653; --on-secondary: #ffffff;
-  --secondary-container: #ffdad6; --on-secondary-container: #2c1512;
-  --tertiary: #725b2e; --on-tertiary: #ffffff;
-  --tertiary-container: #ffdfa0; --on-tertiary-container: #251a00;
-  --error: #ba1a1a; --on-error: #ffffff;
-  --error-container: #ffdad6; --on-error-container: #410002;
-  --background: #fbfaf9; --on-background: #1c1a19;
-  --surface: #fbfaf9; --on-surface: #1c1a19;
-  --surface-variant: #ece7e4; --on-surface-variant: #5c5552;
-  --outline: #8a817d; --outline-variant: #ddd6d2;
-  --inverse-surface: #362f2e; --inverse-on-surface: #fbeae7;
-  --inverse-primary: #ffb4a8;
-  --surface-dim: #e6e1de; --surface-bright: #fbfaf9;
+  --primary: #1b6871;
+  --on-primary: #eafcff;
+  --primary-container: #a9eef8;
+  --on-primary-container: #005b63;
+  --secondary: #4b6367;
+  --on-secondary: #eafcff;
+  --secondary-container: #cde7eb;
+  --on-secondary-container: #3d5659;
+  --tertiary: #406280;
+  --on-tertiary: #f6f9ff;
+  --tertiary-container: #b8dbfe;
+  --on-tertiary-container: #2b4e6b;
+  --background: #f6fafa;
+  --on-background: #2a3436;
+  --surface: #f6fafa;
+  --on-surface: #2a3436;
+  --surface-variant: #dae4e6;
+  --on-surface-variant: #576162;
+  --outline: #727d7e;
+  --outline-variant: #a9b4b5;
+  --inverse-surface: #242e2f;
+  --inverse-on-surface: #dde7e9;
+  --inverse-primary: #9ccfd6;
+  --surface-dim: #d1dcdd;
+  --surface-bright: #f6fafa;
   --surface-container-lowest: #ffffff;
-  --surface-container-low: #f6f3f1;
-  --surface-container: #f1edeb;
-  --surface-container-high: #ebe6e3;
-  --surface-container-highest: #e4dedb;
+  --surface-container-low: #eef5f6;
+  --surface-container: #e7eff0;
+  --surface-container-high: #e1eaeb;
+  --surface-container-highest: #dae4e6;
+  --error: #ba1a1a; --on-error: #ffffff; --error-container: #ffdad6; --on-error-container: #410002;
 }
 
 /* 深色：去饱和提亮，不是反色 */
 body.dark {
-  --primary: #ffb4a8; --on-primary: #690005;
-  --primary-container: #93000a; --on-primary-container: #ffdad6;
-  --secondary: #e7bdb8; --on-secondary: #442926;
-  --secondary-container: #5d3f3c; --on-secondary-container: #ffdad6;
-  --tertiary: #e3c285; --on-tertiary: #3f2e00;
-  --tertiary-container: #584400; --on-tertiary-container: #ffdfa0;
-  --error: #ffb4ab; --on-error: #690005;
-  --error-container: #93000a; --on-error-container: #ffdad6;
-  --background: #1a1110; --on-background: #f0dfdc;
-  --surface: #1a1110; --on-surface: #f0dfdc;
-  --surface-variant: #534341; --on-surface-variant: #d8c2bf;
-  --outline: #a08c89; --outline-variant: #534341;
-  --inverse-surface: #f0dfdc; --inverse-on-surface: #362f2e;
-  --inverse-primary: #b3261e;
-  --surface-dim: #1a1110; --surface-bright: #423735;
-  --surface-container-lowest: #130b0a;
-  --surface-container-low: #231918;
-  --surface-container: #271d1c;
-  --surface-container-high: #322827;
-  --surface-container-highest: #3d3231;
+  --primary: #9ccfd6;
+  --on-primary: #0d474d;
+  --primary-container: #265a60;
+  --on-primary-container: #b8ecf4;
+  --secondary: #b1cbcf;
+  --on-secondary: #2c4447;
+  --secondary-container: #273f43;
+  --on-secondary-container: #aac4c8;
+  --tertiary: #d3e8ff;
+  --on-tertiary: #345674;
+  --tertiary-container: #b8dbfe;
+  --on-tertiary-container: #2b4e6b;
+  --background: #0a0f10;
+  --on-background: #dde7e9;
+  --surface: #0a0f10;
+  --on-surface: #dde7e9;
+  --surface-variant: #1e2729;
+  --on-surface-variant: #a2adaf;
+  --outline: #6d7779;
+  --outline-variant: #404a4b;
+  --inverse-surface: #dde7e9;
+  --inverse-on-surface: #242e2f;
+  --inverse-primary: #1b6871;
+  --surface-dim: #0a0f10;
+  --surface-bright: #242e2f;
+  --surface-container-lowest: #000000;
+  --surface-container-low: #0e1415;
+  --surface-container: #131b1c;
+  --surface-container-high: #192122;
+  --surface-container-highest: #1e2729;
+  --error: #ba1a1a; --on-error: #ffffff; --error-container: #ffdad6; --on-error-container: #410002;
 }
 
 @media (min-width: 601px) {
@@ -750,3 +773,8 @@ body.fq-hide-seg .fq-seg { display: none; }
   nav.fq-nav-bottom { gap: 2.5rem; }
   nav.fq-nav-bottom a { inline-size: 4rem; }
 }
+/* Mochi 式 tonal surfaces：分组标题主题色、卡片大圆角带色调底 */
+.fq-section-head h2 { color: var(--primary); }
+.fq-section-head h2::before { display: none; }
+.fq-rank-card { background: var(--surface-container-low); border-radius: 1.5rem; padding: 1rem; }
+.fq-search, .fq-cat-btn { background: var(--surface-container); }
