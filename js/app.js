@@ -171,8 +171,12 @@ const art = (b) => b.thumb
 const bookCard = (b, meta) => `
   <a class="fq-book" href="#/book/${encodeURIComponent(b.id)}">
     ${cover(b)}
-    <span class="fq-book-name">${esc(b.name)}</span>
-    <span class="fq-book-meta">${esc(meta ?? `${b.author} · ${b.cat}`)}</span>
+    <span class="fq-book-body">
+      <span class="fq-book-name">${esc(b.name)}${b.score && b.score !== "-" ? `<span class="fq-book-score">${esc(b.score)}</span>` : ""}</span>
+      <span class="fq-book-meta">${esc(meta ?? `${b.author} · ${b.cat}`)}</span>
+      <span class="fq-book-intro">${esc((b.intro || "").slice(0, 60))}</span>
+      <span class="fq-book-foot">${b.state ? `<span class="fq-tag">${esc(b.state)}</span>` : ""}${b.chapters ? `<span>${esc(b.chapters)} 章</span>` : ""}${b.reads ? `<span>${esc(b.reads)} 在读</span>` : ""}</span>
+    </span>
   </a>`;
 const emptyState = (msg, btnText, href) => `
   <div class="fq-empty">
@@ -243,7 +247,7 @@ async function pageHome() {
   const lastHist = history()[0];
   const heroMeta = lastHist ? metaById(lastHist.id) : null;
   app.innerHTML = `<div class="fq-page">
-    <div id="heroSlot"></div>
+    <div class="fq-home-top"><div id="heroSlot"></div><aside class="fq-hot" id="hotSlot" aria-label="热搜榜"></aside></div>
     <div class="tabs left-align scroll fq-tabs" role="group" aria-label="频道">
       ${CHANNELS.map((c, i) => `<button type="button" aria-pressed="${i === 0}" class="${i === 0 ? "active" : ""}" data-channel="${c}">${c}</button>`).join("")}
       
@@ -260,6 +264,7 @@ async function pageHome() {
     <section class="fq-section" aria-labelledby="recTitle">
       <div class="fq-section-head"><h2 id="recTitle">为你推荐</h2>
         <button class="transparent" type="button" id="shuffleBtn">换一批</button></div>
+      <div class="fq-filters" id="filterRow"></div>
       <div id="recSlot">${skeletonGrid(8)}</div>
     </section>
   </div>`;
@@ -269,7 +274,7 @@ async function pageHome() {
     const heroCh = +prog?.chapter || 1;
     const pct = b.chapters ? Math.min(100, Math.round(heroCh / b.chapters * 100)) : 0;
     $("#heroSlot").innerHTML = `
-    <a class="fq-hero" href="#/read/${encodeURIComponent(b.id)}/${heroCh}"
+    <a class="fq-hero${isHist ? "" : " fq-hero-featured"}" href="#/read/${encodeURIComponent(b.id)}/${heroCh}"
        style="${art(b)}">
       <span class="fq-hero-cover">${cover(b)}</span>
       <span class="fq-hero-main">
@@ -283,6 +288,15 @@ async function pageHome() {
     </a>`;
   };
   if (heroMeta) renderHero(heroMeta, true);
+  // 热搜榜（桌面双栏右侧；失败静默）
+  api("/api/v1/search/hot").then((body) => {
+    if (seq !== routeSeq) return;
+    const cell = asArray(body.data)[0];
+    const tags = asArray(cell?.search_tag_data).slice(0, 5);
+    if (!tags.length) return;
+    $("#hotSlot").innerHTML = `<div class="fq-hot-head"><h2>${esc(cell.cell_name || "热搜榜")}</h2><span>${esc(cell.cell_alias || "")}</span></div>
+      <ol class="fq-hot-list">${tags.map((t, i) => `<li><a href="#/search?q=${encodeURIComponent(t.tag_title || "")}"><span class="fq-hot-no${i < 3 ? " fq-hot-top" : ""}">${i + 1}</span><span class="fq-hot-title">${esc(t.tag_title || "")}</span><span class="fq-hot-sub">${esc(t.tag_attached || "")}</span></a></li>`).join("")}</ol>`;
+  }).catch(() => {});
   let books = [];
   let recOffset = 8;
   const renderRank = (rot) => {
@@ -304,6 +318,15 @@ async function pageHome() {
     books = await fetchHomepageBooks();
     if (seq !== routeSeq) return;
     books.forEach(saveMeta);
+    if (!heroMeta && books[0]) renderHero(books[0], false);
+    const cats = [...new Set(books.map((b) => b.cat))].slice(0, 10);
+    $("#filterRow").innerHTML = ["全部", ...cats].map((c, i) =>
+      `<button type="button" class="fq-filter-chip" aria-pressed="${i === 0}" data-filter="${esc(c)}">${esc(c)}</button>`).join("");
+    $$("[data-filter]").forEach((chip) => chip.addEventListener("click", () => {
+      $$("[data-filter]").forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
+      const f = chip.dataset.filter;
+      renderRec(f === "全部" ? books.slice(8, 16) : books.filter((b) => b.cat === f));
+    }));
     renderRank(0);
     renderRec(books.slice(8, 16).length ? books.slice(8, 16) : books.slice(0, 8));
   } catch (e) {

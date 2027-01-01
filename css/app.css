@@ -854,3 +854,53 @@ body.fq-hide-seg .fq-seg { display: none; }
 .fq-detail-head .fq-tag { background: color-mix(in srgb, var(--surface-container-lowest) 70%, transparent); color: var(--on-surface); }
 @media (min-width: 601px) { .fq-detail-head { margin-inline: 0; border-radius: 1.5rem; padding: 2rem; } }
 .fq-main:focus-visible { outline: none; }
+
+/* 桌面书城化（参考 fanqiecli 首页）：双栏精选+热搜、横版信息卡、分类筛选；手机不变 */
+.fq-book-body { display: contents; }
+.fq-book-score, .fq-book-intro, .fq-book-foot, .fq-hot, .fq-filters { display: none; }
+@media (max-width: 992px) { .fq-hero-featured { display: none; } }
+@media (min-width: 993px) {
+  .fq-home-top { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: 1.25rem; align-items: stretch; }
+  .fq-home-top #heroSlot:empty { display: none; }
+  .fq-hot { display: block; background: var(--surface-container-low); border-radius: 1.5rem; padding: 1.25rem; }
+  .fq-hot-head { display: flex; justify-content: space-between; align-items: baseline; }
+  .fq-hot-head h2 { font-size: 1.125rem; margin: 0; color: var(--primary); }
+  .fq-hot-head span { font-size: 0.75rem; color: var(--on-surface-variant); }
+  .fq-hot-list { list-style: none; margin: 0.75rem 0 0; padding: 0; }
+  .fq-hot-list a { display: flex; gap: 0.625rem; align-items: baseline; padding: 0.5rem 0; color: inherit; text-decoration: none; }
+  .fq-hot-no { flex: none; inline-size: 1.375rem; block-size: 1.375rem; border-radius: 0.375rem; display: grid; place-items: center;
+    background: var(--surface-container-high); font-size: 0.75rem; font-weight: 700; align-self: center; }
+  .fq-hot-no.fq-hot-top { background: var(--primary); color: var(--on-primary); }
+  .fq-hot-title { flex: 1; min-inline-size: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 0.9375rem; }
+  .fq-hot-sub { flex: none; max-inline-size: 8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    font-size: 0.75rem; color: var(--on-surface-variant); }
+  .fq-filters { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-block-end: 1rem; }
+  .fq-filter-chip { border: 1px solid var(--outline-variant); background: transparent; color: var(--on-surface);
+    border-radius: 999px; padding: 0.375rem 0.875rem; font-size: 0.875rem; cursor: pointer; }
+  .fq-filter-chip[aria-pressed="true"] { background: var(--primary-container); color: var(--on-primary-container); border-color: transparent; }
+  /* 推荐区横版信息卡 */
+  #recSlot .fq-book-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  #recSlot .fq-book { display: flex; gap: 0.875rem; background: var(--surface-container-low);
+    border-radius: 1.25rem; padding: 1rem; align-items: flex-start; }
+  #recSlot .fq-cover { inline-size: 5.5rem; flex: none; }
+  #recSlot .fq-book-body { display: flex; flex-direction: column; gap: 0.375rem; min-inline-size: 0; }
+  #recSlot .fq-book-name { display: flex; justify-content: space-between; gap: 0.5rem; }
+  .fq-book-score { display: inline; color: #e07b00; font-weight: 700; font-size: 0.875rem; flex: none; }
+  .fq-book-intro { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    font-size: 0.8125rem; line-height: 1.6; color: var(--on-surface-variant); }
+  .fq-book-foot { display: flex; gap: 0.625rem; align-items: center; font-size: 0.75rem; color: var(--on-surface-variant); }
+}
+@media (min-width: 993px) { .fq-home-top .fq-hero { block-size: 100%; box-sizing: border-box; } }
+@media (min-width: 993px) { .fq-filter-chip { block-size: 2.25rem; min-block-size: 0; padding-block: 0; } }
+@media (min-width: 993px) {
+  .fq-page { max-inline-size: 64rem; }
+  .fq-home-top { grid-template-columns: minmax(0, 1fr) 20rem; align-items: start; }
+  .fq-home-top .fq-hero { block-size: auto; }
+  .fq-hot-list a { padding-block: 0.375rem; }
+}
+@media (min-width: 993px) {
+  .fq-hot { padding: 1rem 1.25rem; }
+  .fq-hot-list { margin-block-start: 0.5rem; }
+  .fq-hot-list a { padding-block: 0.3125rem; }
+  .fq-hot-sub { display: none; }
+}
