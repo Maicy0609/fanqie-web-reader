@@ -827,3 +827,7 @@ body.fq-hide-seg .fq-seg { display: none; }
   nav.fq-nav-bottom { inline-size: fit-content; }
   nav.fq-nav-bottom a { inline-size: auto !important; }
 }
+.fq-empty i { inline-size: 3rem; block-size: 3rem; }
+.fq-empty i svg { inline-size: 3rem; block-size: 3rem; }
+.fq-search { background: transparent !important; }
+.fq-empty-icon svg { inline-size: 3rem !important; block-size: 3rem !important; }
